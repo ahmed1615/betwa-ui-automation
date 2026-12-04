@@ -14,6 +14,7 @@ class LoginPage extends BasePage {
     await this.passwordInput.fill(password);
     await this.loginButton.click();
   }
+
   async clickOnLoginButton() {
     await this.loginButton.click();
   }

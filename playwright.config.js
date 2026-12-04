@@ -8,6 +8,8 @@ module.exports = defineConfig({
   timeout: 30000,
   expect: { timeout: 5000 },
   retries: process.env.CI ? 2 : 0,
+  // one test at a time, one browser
+  workers: 1,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
     baseURL: env.baseURL,
@@ -24,7 +26,11 @@ module.exports = defineConfig({
         viewport: null,
         // not allowed together with viewport: null
         deviceScaleFactor: undefined,
-        launchOptions: { args: ['--start-maximized'] },
+        launchOptions: {
+          args: ['--start-maximized'],
+          // slows each action down, e.g. SLOW_MO=1000 (milliseconds)
+          slowMo: Number(process.env.SLOW_MO) || 0,
+        },
       },
     },
     // { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
