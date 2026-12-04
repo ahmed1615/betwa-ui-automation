@@ -51,7 +51,12 @@ The first command builds the report from the last run, and the second one opens 
 
 ## GitHub Actions
 
-The tests run automatically on every push to `main` and on every pull request. You can also start a run by hand from the **Actions** tab with the **Run workflow** button. You can download both reports from the run's page, under **Artifacts**.
+The tests run automatically on every push to `main` and on every pull request. You can also start a run by hand from the **Actions** tab with the **Run workflow** button.
+
+After each run on `main`, the Allure report is published here:
+https://ahmed1615.github.io/betwa-ui-automation/
+
+Both reports (Allure and Playwright) can also be downloaded from the run's page, under **Artifacts**.
 
 In CI, the login values come from the repository secrets `BASE_URL`, `SAUCE_USER` and `SAUCE_PASSWORD`. If a secret isn't set, the public SauceDemo values are used.
 
