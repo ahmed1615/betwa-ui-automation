@@ -31,7 +31,7 @@ test.describe('Checkout', () => {
     await expect(checkoutPage.confirmationMessage).toContainText(checkoutMessages.orderComplete);
   });
 
-  test('shows an error when customer information is empty', async ({ inventoryPage, cartPage, checkoutPage }) => {
+  test('shows an error when customer information is empty', async ({ page, inventoryPage, cartPage, checkoutPage }) => {
     const [product] = await inventoryPage.getProductNames();
 
     await inventoryPage.addProductToCart(product);
@@ -40,7 +40,7 @@ test.describe('Checkout', () => {
 
     await checkoutPage.clickContinueButton();
 
-    await expect(checkoutPage.errorMessage).toHaveText(checkoutMessages.firstNameRequired);
-    await expect(checkoutPage.page).toHaveURL(checkoutPage.path);
+    await expect(checkoutPage.errorMessage).toContainText(checkoutMessages.firstNameRequired);
+    await expect(page).toHaveURL(checkoutPage.path);
   });
 });

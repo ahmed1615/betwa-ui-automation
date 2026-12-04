@@ -25,7 +25,7 @@ test.describe('Login', () => {
   });
 
   test('shows an error with empty fields', async ({ page, loginPage }) => {
-    await loginPage.clickOnLoginButton();
+    await loginPage.clickLoginButton();
 
     await expect(loginPage.errorMessage).toContainText(loginErrors.usernameRequired);
     await expect(page).toHaveURL(loginPage.path);

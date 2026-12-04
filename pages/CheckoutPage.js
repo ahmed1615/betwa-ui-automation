@@ -20,7 +20,7 @@ class CheckoutPage extends BasePage {
     await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.postalCodeInput.fill(postalCode);
-    await this.continueButton.click();
+    await this.clickContinueButton();
   }
 
   async clickContinueButton() {
