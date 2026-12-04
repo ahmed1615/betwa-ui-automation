@@ -1,6 +1,7 @@
 const { test: base, expect } = require('@playwright/test');
 const { LoginPage } = require('../pages/LoginPage');
 const { InventoryPage } = require('../pages/InventoryPage');
+const { CartPage } = require('../pages/CartPage');
 
 const test = base.extend({
   loginPage: async ({ page }, use) => {
@@ -8,6 +9,9 @@ const test = base.extend({
   },
   inventoryPage: async ({ page }, use) => {
     await use(new InventoryPage(page));
+  },
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
   },
 });
 
