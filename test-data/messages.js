@@ -3,4 +3,9 @@ const loginErrors = {
   usernameRequired: 'Username is required',
 };
 
-module.exports = { loginErrors };
+const checkoutMessages = {
+  orderComplete: 'Thank you for your order!',
+  firstNameRequired: 'Error: First Name is required',
+};
+
+module.exports = { loginErrors, checkoutMessages };
