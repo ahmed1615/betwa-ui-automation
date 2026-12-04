@@ -1,6 +1,6 @@
 const { test, expect } = require('../fixtures');
 const env = require('../config/env');
-const { generateCredentials } = require('../utils/dataGenerator');
+const { generateUserData } = require('../utils/dataGenerator');
 const { loginErrors } = require('../test-data/messages');
 
 test.describe('Login', () => {
@@ -16,7 +16,7 @@ test.describe('Login', () => {
   });
 
   test('shows an error with invalid credentials', async ({ page, loginPage }) => {
-    const { username, password } = generateCredentials();
+    const { username, password } = generateUserData();
 
     await loginPage.login(username, password);
 
