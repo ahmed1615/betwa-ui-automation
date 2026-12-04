@@ -10,7 +10,11 @@ module.exports = defineConfig({
   retries: process.env.CI ? 2 : 0,
   // one test at a time, one browser
   workers: 1,
-  reporter: [['html', { open: 'never' }], ['list']],
+  reporter: [
+    ['html', { open: 'never' }],
+    ['list'],
+    ['allure-playwright', { resultsDir: 'allure-results' }],
+  ],
   use: {
     baseURL: env.baseURL,
     testIdAttribute: 'data-test',
