@@ -3,6 +3,10 @@ name: Playwright tests
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  # adds a "Run workflow" button in the Actions tab
+  workflow_dispatch:
 
 jobs:
   test:
@@ -25,16 +29,54 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Create .env
-        run: cp .env.example .env
-
+      # Values come from the repo's secrets. If a secret isn't set,
+      # the public SauceDemo values are used.
       - name: Run tests
+        env:
+          BASE_URL: ${{ secrets.BASE_URL || 'https://www.saucedemo.com/' }}
+          SAUCE_USER: ${{ secrets.SAUCE_USER || 'standard_user' }}
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD || 'secret_sauce' }}
         run: npm test
 
-      - name: Upload HTML report
+      - name: Build Allure report
+        if: ${{ !cancelled() }}
+        run: npm run allure:report
+
+      - name: Upload Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report/
+          retention-days: 14
+
+      - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+      # GitHub Pages only gets the report from main, not from pull requests
+      - name: Prepare Allure report for GitHub Pages
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: allure-report/
+
+  publish-report:
+    needs: test
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Publish Allure report to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
